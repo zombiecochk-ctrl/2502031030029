@@ -1,0 +1,32 @@
+{
+  "name": "techshop",
+  "version": "1.0.0",
+  "description": "A modern, responsive e-commerce website for tech products built with vanilla HTML, CSS, and JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html",
+    "build": "echo \"No build step required for vanilla JS\"",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [
+    "ecommerce",
+    "tech",
+    "shopping",
+    "responsive",
+    "vanilla-js"
+  ],
+  "author": "TechShop Development Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/techshop"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/techshop/issues"
+  },
+  "homepage": "https://github.com/yourusername/techshop#readme",
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

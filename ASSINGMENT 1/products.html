@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - TechShop</title>
+    
+    <!-- Option 1: Individual CSS Files (Recommended for development) -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Option 2: Consolidated Stylesheet (Alternative - imports all CSS files)
+    <link rel="stylesheet" href="styles.css">
+    -->
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>🛍️ TechShop</h1>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <nav class="navbar" id="navbar">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon">
+                    <button onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search products..." onkeyup="searchProducts(this.value)">
+                <button onclick="searchProducts(document.getElementById('search-input').value)">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h1>All Products</h1>
+            <p>Explore our complete collection of premium tech gadgets</p>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <div class="cart-total-line">
+                    <strong>Total:</strong>
+                    <strong>$<span id="cart-total">0.00</span></strong>
+                </div>
+                <button class="btn-primary" onclick="checkout()" style="width: 100%; margin-top: 15px;">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-grid">
+                <!-- Wireless Headphones -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Wireless Headphones">
+                        <div class="sale-badge">Save 20%</div>
+                    </div>
+                    <h3>Wireless Headphones</h3>
+                    <p class="product-rating">⭐⭐⭐⭐⭐ (128 reviews)</p>
+                    <div class="product-price">
+                        <span class="original-price">$199.99</span>
+                        <span class="sale-price">$159.99</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-add-to-cart" onclick="addToCart('Wireless Headphones', 159.99)">🛒 Add to Cart</button>
+                        <button class="btn-view-details" onclick="window.location.href='products/wireless-headphones.html'">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Smart Watch -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Smart Watch">
+                        <div class="sale-badge">Save 15%</div>
+                    </div>
+                    <h3>Smart Watch</h3>
+                    <p class="product-rating">⭐⭐⭐⭐ (95 reviews)</p>
+                    <div class="product-price">
+                        <span class="original-price">$299.99</span>
+                        <span class="sale-price">$254.99</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-add-to-cart" onclick="addToCart('Smart Watch', 254.99)">🛒 Add to Cart</button>
+                        <button class="btn-view-details" onclick="window.location.href='products/smart-watch.html'">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Portable Speaker -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=300&fit=crop" alt="Portable Speaker">
+                    </div>
+                    <h3>Portable Speaker</h3>
+                    <p class="product-rating">⭐⭐⭐⭐⭐ (142 reviews)</p>
+                    <div class="product-price">
+                        <span class="sale-price">$79.99</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-add-to-cart" onclick="addToCart('Portable Speaker', 79.99)">🛒 Add to Cart</button>
+                        <button class="btn-view-details" onclick="window.location.href='products/portable-speaker.html'">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Webcam 4K -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="/IMG/Insta360-Link-2-PTZ-4K-Webcam-for-PCMac-12-Sensor-AI-Tracking-HDR-AI-Noise-Cance-1500x1500.jpg" alt="Webcam 4K">
+                        <div class="sale-badge">Save 10%</div>
+                    </div>
+                    <h3>Webcam 4K</h3>
+                    <p class="product-rating">⭐⭐⭐⭐ (76 reviews)</p>
+                    <div class="product-price">
+                        <span class="original-price">$124.99</span>
+                        <span class="sale-price">$112.49</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-add-to-cart" onclick="addToCart('Webcam 4K', 112.49)">🛒 Add to Cart</button>
+                        <button class="btn-view-details" onclick="window.location.href='products/webcam-4k.html'">View Details</button>
+                    </div>
+                </div>
+
+                <!-- USB Hub -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="/IMG/Gemini_Generated_Image_1nva6p1nva6p1nva.png" alt="USB Hub 7-Port">
+                    </div>
+                    <h3>USB Hub 7-Port</h3>
+                    <p class="product-rating">⭐⭐⭐⭐ (55 reviews)</p>
+                    <div class="product-price">
+                        <span class="sale-price">$29.99</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-add-to-cart" onclick="addToCart('USB Hub 7-Port', 29.99)">🛒 Add to Cart</button>
+                        <button class="btn-view-details" onclick="window.location.href='products/usb-hub.html'">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Phone Stand -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="/IMG/Modesk-1_1440x.jpg" alt="Phone Stand">
+                    </div>
+                    <h3>Phone Stand</h3>
+                    <p class="product-rating">⭐⭐⭐⭐⭐ (203 reviews)</p>
+                    <div class="product-price">
+                        <span class="sale-price">$17.99</span>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-add-to-cart" onclick="addToCart('Phone Stand', 17.99)">🛒 Add to Cart</button>
+                        <button class="btn-view-details" onclick="window.location.href='products/phone-stand.html'">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About TechShop</h4>
+                    <p>Your trusted destination for premium tech products and gadgets.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: support@techshop.com</p>
+                    <p>Phone: 1-800-TECHSHOP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

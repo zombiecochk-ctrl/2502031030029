@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - TechShop</title>
+    
+    <!-- Option 1: Individual CSS Files (Recommended for development) -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Option 2: Consolidated Stylesheet (Alternative - imports all CSS files)
+    <link rel="stylesheet" href="styles.css">
+    -->
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>🛍️ TechShop</h1>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <nav class="navbar" id="navbar">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon">
+                    <button onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search products..." onkeyup="searchProducts(this.value)">
+                <button onclick="searchProducts(document.getElementById('search-input').value)">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h1>About TechShop</h1>
+            <p>Learn more about our mission and values</p>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <div class="cart-total-line">
+                    <strong>Total:</strong>
+                    <strong>$<span id="cart-total">0.00</span></strong>
+                </div>
+                <button class="btn-primary" onclick="checkout()" style="width: 100%; margin-top: 15px;">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-section">
+                <h2>Our Mission</h2>
+                <p>At TechShop, we're dedicated to bringing the latest and greatest technology products to customers around the world. Our mission is to make premium tech accessible, affordable, and delivered with exceptional customer service.</p>
+            </div>
+
+            <div class="about-section">
+                <h2>Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <h3>Quality</h3>
+                        <p>We source only the best products from trusted manufacturers worldwide.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Trust</h3>
+                        <p>Customer satisfaction and transparency are at the core of everything we do.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Innovation</h3>
+                        <p>We stay ahead of tech trends to offer cutting-edge products and services.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Support</h3>
+                        <p>Our 24/7 support team is always ready to help you succeed with your purchase.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section">
+                <h2>By The Numbers</h2>
+                <div class="team-stats">
+                    <div class="stat">
+                        <h3 style="font-size: 32px; color: #000000; margin: 0 0 10px 0;">50K+</h3>
+                        <p style="margin: 0;">Happy Customers</p>
+                    </div>
+                    <div class="stat">
+                        <h3 style="font-size: 32px; color: #000000; margin: 0 0 10px 0;">500+</h3>
+                        <p style="margin: 0;">Products Available</p>
+                    </div>
+                    <div class="stat">
+                        <h3 style="font-size: 32px; color: #000000; margin: 0 0 10px 0;">100%</h3>
+                        <p style="margin: 0;">Satisfaction Guaranteed</p>
+                    </div>
+                    <div class="stat">
+                        <h3 style="font-size: 32px; color: #000000; margin: 0 0 10px 0;">24/7</h3>
+                        <p style="margin: 0;">Customer Support</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About TechShop</h4>
+                    <p>Your trusted destination for premium tech products and gadgets.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: support@techshop.com</p>
+                    <p>Phone: 1-800-TECHSHOP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TechShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
